@@ -1,0 +1,97 @@
+let ledger =
+JSON.parse(localStorage.getItem("ledger")) || [];
+
+function saveData(){
+localStorage.setItem(
+"ledger",
+JSON.stringify(ledger)
+);
+}
+
+function addEntry(){
+
+const entry = {
+
+date: document.getElementById("date").value,
+
+particulars:
+document.getElementById("particulars").value,
+
+school:
+Number(document.getElementById("schoolGrant").value)||0,
+
+pta:
+Number(document.getElementById("ptaMeeting").value)||0,
+
+eco:
+Number(document.getElementById("ecoClub").value)||0,
+
+lba:
+Number(document.getElementById("lbaGrant").value)||0,
+
+udise:
+Number(document.getElementById("udiseGrant").value)||0,
+
+sdmc:
+Number(document.getElementById("sdmcGrant").value)||0,
+
+library:
+Number(document.getElementById("libraryGrant").value)||0,
+
+tlm:
+Number(document.getElementById("tlmGrant").value)||0,
+
+type:
+document.getElementById("entryType").value
+
+};
+
+ledger.push(entry);
+
+saveData();
+
+loadLedger();
+
+}
+
+function loadLedger(){
+
+let tbody =
+document.getElementById("ledgerBody");
+
+tbody.innerHTML = "";
+
+ledger.forEach(row=>{
+
+let total =
+row.school+
+row.pta+
+row.eco+
+row.lba+
+row.udise+
+row.sdmc+
+row.library+
+row.tlm;
+
+tbody.innerHTML += `
+<tr>
+<td>${row.date}</td>
+<td>${row.particulars}</td>
+<td>${row.school}</td>
+<td>${row.pta}</td>
+<td>${row.eco}</td>
+<td>${row.lba}</td>
+<td>${row.udise}</td>
+<td>${row.sdmc}</td>
+<td>${row.library}</td>
+<td>${row.tlm}</td>
+<td>${total}</td>
+<td>${row.type}</td>
+</tr>
+`;
+
+});
+
+}
+
+loadLedger();
