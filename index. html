@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PFMS CASH LEDGER</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>PFMS CASH LEDGER</h1>
+
+<div class="school-info">
+<input type="text" id="schoolName" placeholder="School Name">
+<input type="text" id="financialYear" placeholder="Financial Year">
+</div>
+
+<div class="entry-form">
+
+<input type="date" id="date">
+<input type="text" id="particulars" placeholder="ವಿವರಗಳು">
+
+<input type="number" id="schoolGrant" placeholder="School Grant">
+<input type="number" id="ptaMeeting" placeholder="PTA Meeting">
+<input type="number" id="ecoClub" placeholder="Eco Club">
+<input type="number" id="lbaGrant" placeholder="LBA Grant">
+<input type="number" id="udiseGrant" placeholder="UDISE+ Grant">
+<input type="number" id="sdmcGrant" placeholder="SDMC Training">
+<input type="number" id="libraryGrant" placeholder="Library Grant">
+<input type="number" id="tlmGrant" placeholder="TLM Grant">
+
+<select id="entryType">
+<option value="receipt">Receipt</option>
+<option value="payment">Payment</option>
+</select>
+
+<button onclick="addEntry()">Save</button>
+
+</div>
+
+<table id="ledgerTable">
+<thead>
+<tr>
+<th>Date</th>
+<th>Particulars</th>
+<th>School</th>
+<th>PTA</th>
+<th>Eco</th>
+<th>LBA</th>
+<th>UDISE</th>
+<th>SDMC</th>
+<th>Library</th>
+<th>TLM</th>
+<th>Total</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody id="ledgerBody"></tbody>
+</table>
+
+<button onclick="window.print()">Print</button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
