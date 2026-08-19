@@ -1,0 +1,50 @@
+body{
+font-family:Arial,sans-serif;
+background:#f5f5f5;
+margin:0;
+padding:20px;
+}
+
+.container{
+background:#fff;
+padding:20px;
+border-radius:10px;
+}
+
+h1{
+text-align:center;
+}
+
+.entry-form{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-bottom:20px;
+}
+
+input,select,button{
+padding:8px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+table th,
+table td{
+border:1px solid #000;
+padding:6px;
+text-align:center;
+}
+
+th{
+background:#dbe5f1;
+}
+
+@media print{
+button,
+.entry-form{
+display:none;
+}
+}
